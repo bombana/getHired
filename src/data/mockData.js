@@ -3246,7 +3246,13 @@ export const mockInterviewQuestions = {
             { id: 'ma12', question: "LBO basics?", modelAnswer: "Buy a company with mostly debt, use cash flows to pay down debt, sell after 3-5 years. Returns driven by deleveraging and multiple expansion." },
             { id: 'ma13', question: "Ideal LBO candidate?", modelAnswer: "Stable cash flows, low CapEx, strong management, undervalued, exit opportunities." },
             { id: 'ma14', question: "Precedent Transactions vs Comps?", modelAnswer: "Precedent Transactions usually yield higher values due to the Control Premium paid by acquirers." },
-            { id: 'ma15', question: "What if a company has negative EBITDA?", modelAnswer: "You can't use EV/EBITDA. Use EV/Revenue or industry-specific metrics (e.g., EV/Subscribers)." }
+            { id: 'ma15', question: "What if a company has negative EBITDA?", modelAnswer: "You can't use EV/EBITDA. Use EV/Revenue or industry-specific metrics (e.g., EV/Subscribers)." },
+            // Complex Questions
+            { id: 'ma16', question: "How do you value a company with no revenue?", modelAnswer: "Use creative multiples like EV/Pageviews, EV/Subscribers, or look at far-future DCF with high discount rate. Precedent transactions in similar stage." },
+            { id: 'ma17', question: "Explain the concept of a 'stub period' in a DCF.", modelAnswer: "A stub period accounts for the partial year at the beginning of the projection period (e.g., if valuing on Sept 30, the first period is only Q4). You must adjust the discounting factor (e.g., 0.25 instead of 1)." },
+            { id: 'ma18', question: "What is the difference between basic and diluted shares?", modelAnswer: "Basic shares are actual shares outstanding. Diluted shares include the impact of options, warrants, and convertible debt using the Treasury Stock Method." },
+            { id: 'ma19', question: "How does a $10 increase in Deferred Revenue affect the 3 statements?", modelAnswer: "IS: No change. CFS: CFO up $10 (Cash up $10). BS: Cash up $10, Deferred Revenue (Liability) up $10. Balanced." },
+            { id: 'ma20', question: "Why might a company trade at a lower EV/EBITDA multiple than its peers despite higher growth?", modelAnswer: "Higher risk (customer concentration, regulatory risk), lower margins, poor management reputation, or it's in a different sub-sector." }
         ],
         "Sales & Trading": [
             { id: 'st1', question: "Pitch me a stock.", modelAnswer: "Name, Ticker, Current Price, Target Price. Thesis: 3 key drivers (Catalysts). Valuation: Why it's cheap. Risks: What could go wrong." },
@@ -3263,7 +3269,13 @@ export const mockInterviewQuestions = {
             { id: 'st12', question: "Explain 'Bid' and 'Ask'.", modelAnswer: "Bid = Price buyer is willing to pay. Ask = Price seller is willing to accept. Spread = Ask - Bid." },
             { id: 'st13', question: "What is Volatility?", modelAnswer: "Statistical measure of the dispersion of returns. High volatility = higher risk/opportunity." },
             { id: 'st14', question: "Convertible Bond?", modelAnswer: "A bond that can be converted into a predetermined number of shares of the issuing company." },
-            { id: 'st15', question: "What is a Market Maker?", modelAnswer: "A firm that stands ready to buy and sell a particular stock to provide liquidity to the market." }
+            { id: 'st15', question: "What is a Market Maker?", modelAnswer: "A firm that stands ready to buy and sell a particular stock to provide liquidity to the market." },
+            // Complex Questions
+            { id: 'st16', question: "Explain Gamma and Vega.", modelAnswer: "Gamma: Rate of change of Delta. Vega: Sensitivity of option price to volatility. High gamma means Delta changes rapidly." },
+            { id: 'st17', question: "How would you hedge a long position in Apple stock without selling it?", modelAnswer: "Buy Put options (protective put), Sell Call options (covered call - partial hedge), or Short an Apple ETF/correlated stock." },
+            { id: 'st18', question: "What is the difference between a Eurobond and a Foreign Bond?", modelAnswer: "Eurobond: Issued in a currency other than the currency of the country where it is issued (e.g., USD bond issued in London). Foreign Bond: Issued by a foreign entity in a domestic market in that market's currency (e.g., Yankee Bond)." },
+            { id: 'st19', question: "Explain the concept of Duration and Convexity.", modelAnswer: "Duration: Sensitivity of bond price to interest rates (linear approx). Convexity: The curvature of the price-yield relationship (second derivative). Convexity is good for bondholders." },
+            { id: 'st20', question: "What is a Credit Default Swap (CDS)?", modelAnswer: "Insurance against the default of a bond or loan. The buyer pays a premium (spread) to the seller for protection." }
         ],
         "Accounting & Valuation": [
             { id: 'av1', question: "Three Financial Statements?", modelAnswer: "Income Statement (Profitability), Balance Sheet (Financial Position), Cash Flow Statement (Cash movements)." },
@@ -3280,10 +3292,216 @@ export const mockInterviewQuestions = {
             { id: 'av12', question: "PIK Interest?", modelAnswer: "Payment In Kind. Interest paid with more debt instead of cash. Increases debt principal." },
             { id: 'av13', question: "Operating Leverage?", modelAnswer: "Ratio of Fixed Costs to Variable Costs. High fixed costs = High operating leverage (profits swing more with sales)." },
             { id: 'av14', question: "Treasury Stock?", modelAnswer: "Stock bought back by the company. Reduces Shareholder Equity." },
-            { id: 'av15', question: "EPS calculation?", modelAnswer: "(Net Income - Preferred Dividends) / Weighted Average Shares Outstanding." }
+            { id: 'av15', question: "EPS calculation?", modelAnswer: "(Net Income - Preferred Dividends) / Weighted Average Shares Outstanding." },
+            // Complex Questions
+            { id: 'av16', question: "How do you account for stock-based compensation?", modelAnswer: "It's a non-cash expense on the IS. Added back on the CFS (CFO). Increases Additional Paid-In Capital on the BS." },
+            { id: 'av17', question: "What is a Deferred Tax Asset/Liability?", modelAnswer: "DTA: Paid taxes early or have tax credits (future tax savings). DTL: Paid less taxes now than reported on IS (future tax payment). Caused by temporary differences (e.g., depreciation methods)." },
+            { id: 'av18', question: "How do you treat a lease under IFRS 16 / ASC 842?", modelAnswer: "Operating leases are now capitalized. Recognize a Right-of-Use Asset and a Lease Liability on the BS. Depreciation and Interest Expense on IS instead of Rent Expense." },
+            { id: 'av19', question: "What is the difference between LIFO and FIFO?", modelAnswer: "LIFO (Last-In, First-Out): Last goods bought are first sold. In inflation, COGS is higher, Income lower, Taxes lower. FIFO (First-In, First-Out): Opposite." },
+            { id: 'av20', question: "How do you calculate ROIC?", modelAnswer: "Return on Invested Capital = NOPAT / (Equity + Debt + Preferred - Cash). Measures efficiency of capital allocation." }
         ]
     }
 };
+
+// Educational Articles for Learning Hub
+export const mockArticles = [
+    {
+        id: 1,
+        title: "The Ultimate Guide to Finance Interviews",
+        category: "General Guide",
+        summary: "Master the behavioral, technical, and networking aspects to land your dream offer.",
+        content: `
+            <h3>1. The Three Pillars of Success</h3>
+            <p>Landing an offer in high finance (IB, PE, HF) requires mastering three distinct areas:</p>
+            <ul>
+                <li><b>Behavioral Polish:</b> Can you pass the "Airport Test"? Are you someone they want to work 100 hours a week with?</li>
+                <li><b>Technical Mastery:</b> Do you understand accounting, valuation, and transaction mechanics intuitively?</li>
+                <li><b>Commercial Awareness:</b> Do you follow the markets? Do you have a view on current events?</li>
+            </ul>
+
+            <h3>2. Mastering the "Tell Me About Yourself"</h3>
+            <p>This is the most important question. Your answer should be a 90-second pitch following this structure:</p>
+            <ul>
+                <li><b>The Hook (Present):</b> Who you are currently (University, Major, Current Role).</li>
+                <li><b>The Spark (Past):</b> What triggered your interest in finance? (e.g., a specific class, internship, or mentor).</li>
+                <li><b>The Growing Interest (Experience):</b> Walk through your internships/projects. Highlight what you learned and how it confirmed your interest.</li>
+                <li><b>The Future (Why Here):</b> Why do you want this specific role at this specific firm?</li>
+            </ul>
+
+            <h3>3. Networking Strategy</h3>
+            <p>Applications without networking are often void. Aim to speak with 2-3 people at every firm you apply to.</p>
+            <ul>
+                <li><b>Cold Emailing:</b> Keep it short (5-6 sentences). Ask for 15 minutes of advice, not a job.</li>
+                <li><b>The Call:</b> Ask intelligent questions about their deal experience and culture. Be a good listener.</li>
+                <li><b>The Follow-up:</b> Send a thank you note within 24 hours. Keep them updated on your progress.</li>
+            </ul>
+
+            <h3>4. Technical Prep Roadmap</h3>
+            <p>Don't memorize guides; understand the logic.</p>
+            <ul>
+                <li><b>Week 1:</b> Accounting (3 Statements) & Enterprise Value vs. Equity Value.</li>
+                <li><b>Week 2:</b> Valuation (DCF, Comps, Precedents).</li>
+                <li><b>Week 3:</b> M&A (Accretion/Dilution) and LBO basics.</li>
+                <li><b>Week 4:</b> Advanced topics and mock interviews.</li>
+            </ul>
+        `,
+        readTime: "10 min read",
+        image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1000"
+    },
+    {
+        id: 2,
+        title: "Corporate Finance 101: Valuation & M&A",
+        category: "Technical",
+        summary: "A deep dive into DCF, Comps, and Transaction mechanics for interviews.",
+        content: `
+            <h3>1. Valuation Methodologies</h3>
+            <p>Valuation is an art, not a science. You generally triangulate a range using three primary methods:</p>
+            
+            <h4>Discounted Cash Flow (DCF)</h4>
+            <p>The intrinsic value of a company based on its future cash flows. It's the most academic approach but relies heavily on assumptions.</p>
+            <ul>
+                <li><b>Step 1:</b> Project Free Cash Flow (FCF) for 5-10 years.</li>
+                <li><b>Step 2:</b> Calculate Terminal Value (Gordon Growth or Exit Multiple).</li>
+                <li><b>Step 3:</b> Discount FCF and Terminal Value back to Present Value using WACC.</li>
+                <li><b>Step 4:</b> Sum PVs to get Enterprise Value.</li>
+                <li><b>Step 5:</b> Subtract Net Debt to get Equity Value.</li>
+            </ul>
+
+            <h4>Comparable Companies (Comps)</h4>
+            <p>Relative valuation based on trading multiples of similar public companies (e.g., EV/EBITDA, P/E). Important to screen by industry, geography, and size.</p>
+
+            <h4>Precedent Transactions</h4>
+            <p>Based on multiples paid in past M&A deals. Typically yields the highest valuation due to the "Control Premium" (value of controlling strategy/cash flows).</p>
+
+            <h3>2. Weighted Average Cost of Capital (WACC)</h3>
+            <p>WACC represents the blended cost of funding for a company (Debt + Equity).</p>
+            <p><i>Formula: Cost of Equity * % Equity + Cost of Debt * % Debt * (1 - Tax Rate)</i></p>
+            <ul>
+                <li><b>Cost of Equity:</b> Calculated using CAPM (Risk-Free Rate + Beta * Market Risk Premium).</li>
+                <li><b>Cost of Debt:</b> The interest rate the company pays on its debt (tax-deductible).</li>
+            </ul>
+
+            <h3>3. M&A Basics: Accretion/Dilution</h3>
+            <p>Buyers want to know if an acquisition increases (accretive) or decreases (dilutive) their Earnings Per Share (EPS).</p>
+            <ul>
+                <li><b>Rule of Thumb:</b> If the buyer's P/E is higher than the seller's P/E, the deal is generally accretive (assuming all-stock deal).</li>
+                <li><b>Synergies:</b> Cost synergies (cutting redundancies) make deals more accretive. Revenue synergies are harder to realize.</li>
+            </ul>
+        `,
+        readTime: "15 min read",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000"
+    },
+    {
+        id: 3,
+        title: "Investment Banking vs. Sales & Trading",
+        category: "Career Path",
+        summary: "Deciding between the two main pillars of the sell-side.",
+        content: `
+            <h3>Investment Banking (IB)</h3>
+            <p>IB is about <b>advisory</b> and <b>capital raising</b>. You are helping companies buy other companies (M&A) or raise money (IPO, Debt Issuance).</p>
+            <ul>
+                <li><b>The Work:</b> Building financial models (Excel), creating pitch decks (PowerPoint), and due diligence.</li>
+                <li><b>The Lifestyle:</b> grueling hours (80-100/week), unpredictable schedule, lots of downtime waiting for comments.</li>
+                <li><b>The Skillset:</b> Attention to detail, work ethic, financial modeling, project management.</li>
+                <li><b>Exit Ops:</b> Private Equity, Hedge Funds, Corporate Development, Strategy.</li>
+            </ul>
+
+            <h3>Sales & Trading (S&T)</h3>
+            <p>S&T is about <b>markets</b> and <b>execution</b>. You are connecting buyers and sellers or taking risk to facilitate trades.</p>
+            <ul>
+                <li><b>The Work:</b> Monitoring markets, pitching trade ideas to clients (Sales), executing orders and managing risk (Trading).</li>
+                <li><b>The Lifestyle:</b> Early mornings (6:30 AM), intense market hours, but you leave when the markets close (6-7 PM). Weekends are generally free.</li>
+                <li><b>The Skillset:</b> Quick mental math, ability to handle stress, risk appetite, communication skills.</li>
+                <li><b>Exit Ops:</b> Hedge Funds (Global Macro, Execution), Asset Management, Treasury.</li>
+            </ul>
+
+            <h3>Which one is for you?</h3>
+            <p>Choose <b>IB</b> if you like deep analysis, working on long-term projects, and want maximum optionality. Choose <b>S&T</b> if you love the markets, want immediate feedback on your performance, and prefer a faster-paced environment.</p>
+        `,
+        readTime: "8 min read",
+        image: "https://images.unsplash.com/photo-1611974765270-ca1258634369?auto=format&fit=crop&q=80&w=1000"
+    },
+    {
+        id: 4,
+        title: "Constructing the Perfect Stock Pitch",
+        category: "Technical",
+        summary: "A step-by-step framework for pitching a stock in interviews.",
+        content: `
+            <h3>The Structure</h3>
+            <p>A good stock pitch is concise (2-3 minutes) and structured. Do not ramble.</p>
+            
+            <h4>1. The Recommendation (15 seconds)</h4>
+            <p>"I recommend a [Long/Short] on [Company Name] (Ticker: XYZ). It is currently trading at $[Price] and I see [x]% upside/downside with a price target of $[Target]."</p>
+
+            <h4>2. Company Overview (30 seconds)</h4>
+            <p>Briefly explain what they do. How do they make money? What geography/sector? Don't spend too much time here if it's a well-known company.</p>
+
+            <h4>3. The Thesis (The "Why") (60-90 seconds)</h4>
+            <p>This is the core. Provide 3 distinct catalysts/reasons why the market is wrong.</p>
+            <ul>
+                <li><b>Variant View:</b> "The market thinks X, but I believe Y because..."</li>
+                <li><b>Catalyst 1:</b> e.g., "New product launch will drive margin expansion."</li>
+                <li><b>Catalyst 2:</b> e.g., "Undervalued sum-of-the-parts assets."</li>
+                <li><b>Catalyst 3:</b> e.g., "Management change or cost-cutting initiative."</li>
+            </ul>
+
+            <h4>4. Valuation (30 seconds)</h4>
+            <p>"I valued the company using [Method, e.g., 10x EV/EBITDA] which is in line with peers but applied to my higher EBITDA projections..."</p>
+
+            <h4>5. Risks & Mitigants (30 seconds)</h4>
+            <p>Show you've thought about the downside. "The main risk is [Risk], but this is mitigated by [Mitigant]."</p>
+
+            <h3>Common Pitfalls</h3>
+            <ul>
+                <li>Pitching a stock with no clear catalyst.</li>
+                <li>Pitching a "value trap" (cheap for a reason).</li>
+                <li>Not knowing the key drivers (price, volume, margins).</li>
+                <li>Pitching a company you don't understand deeply.</li>
+            </ul>
+        `,
+        readTime: "12 min read",
+        image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&q=80&w=1000"
+    },
+    {
+        id: 5,
+        title: "Private Equity & LBO Guide",
+        category: "Advanced",
+        summary: "Understanding the mechanics of a Leveraged Buyout.",
+        content: `
+            <h3>What is an LBO?</h3>
+            <p>In an LBO, a PE firm buys a company using a small amount of equity (cash) and a large amount of debt. They improve the company, pay down the debt using the company's cash flows, and sell it for a profit.</p>
+
+            <h3>The Drivers of Returns</h3>
+            <p>How does a PE firm make money?</p>
+            <ol>
+                <li><b>Deleveraging:</b> Paying down debt increases the equity value (like paying off a mortgage).</li>
+                <li><b>EBITDA Growth:</b> Growing revenue or cutting costs (operational improvements).</li>
+                <li><b>Multiple Expansion:</b> Selling the company at a higher multiple than you bought it (buy low, sell high).</li>
+            </ol>
+
+            <h3>The Paper LBO</h3>
+            <p>You may be asked to sketch an LBO on paper. Key formulas to know:</p>
+            <ul>
+                <li><b>Entry Valuation:</b> EBITDA * Entry Multiple.</li>
+                <li><b>Sources & Uses:</b> Debt + Equity = Purchase Price + Fees.</li>
+                <li><b>Free Cash Flow:</b> EBITDA - Interest - Taxes - CapEx - Change in NWC.</li>
+                <li><b>Exit Valuation:</b> Exit EBITDA * Exit Multiple.</li>
+                <li><b>Returns:</b> MOIC (Multiple on Invested Capital) = Cash Returned / Cash Invested.</li>
+            </ul>
+
+            <h3>What makes a good LBO candidate?</h3>
+            <ul>
+                <li><b>Stable Cash Flows:</b> Essential to service the debt interest payments.</li>
+                <li><b>Low CapEx:</b> More cash available for debt paydown.</li>
+                <li><b>Strong Management:</b> To execute the operational improvements.</li>
+                <li><b>Undervalued:</b> Low entry multiple.</li>
+                <li><b>Exit Options:</b> Clear path to sell to a strategic buyer or IPO.</li>
+            </ul>
+        `,
+        readTime: "12 min read",
+        image: "https://images.unsplash.com/photo-1579532442952-411520b7e549?auto=format&fit=crop&q=80&w=1000"
+    }
+];
 
 // Community Hub Posts
 export const mockCommunityPosts = [

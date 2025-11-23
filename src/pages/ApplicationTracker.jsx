@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useAppContext } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
 import TrackerTable from '../components/TrackerTable';
@@ -18,6 +18,10 @@ import {
     Award
 } from 'lucide-react';
 import { exportToExcel } from '../utils/excelExport';
+
+
+
+import usePageHeader from '../hooks/usePageHeader';
 
 const ApplicationTracker = () => {
     const { trackerEntries, deleteTrackerEntry } = useAppContext();
@@ -63,12 +67,12 @@ const ApplicationTracker = () => {
         }
     };
 
-    const handleAddNew = () => {
+    const handleAddNew = useCallback(() => {
         setSelectedEntry(null);
         setIsEditModalOpen(true);
-    };
+    }, []);
 
-    const handleExportToExcel = async () => {
+    const handleExportToExcel = useCallback(async () => {
         try {
             const filename = await exportToExcel(trackerEntries, 'job-applications');
             addToast(`Exported to ${filename}`, 'success');
@@ -76,33 +80,33 @@ const ApplicationTracker = () => {
             console.error('Export error:', error);
             addToast('Failed to export applications', 'error');
         }
-    };
+    }, [trackerEntries, addToast]);
+
+    // Header Actions
+    const headerActions = useMemo(() => (
+        <>
+            <button
+                onClick={handleAddNew}
+                className="btn-primary flex items-center justify-center shadow-lg shadow-blue-500/20 px-6 py-3 rounded-xl"
+            >
+                <Plus className="w-5 h-5 mr-2" />
+                Add New
+            </button>
+            <button
+                onClick={handleExportToExcel}
+                className="bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-all duration-200 flex items-center justify-center px-6 py-3 shadow-sm"
+            >
+                <Download className="w-5 h-5 mr-2" />
+                Export
+            </button>
+        </>
+    ), [handleAddNew, handleExportToExcel]);
+
+    usePageHeader('My Trackr', headerActions);
 
     return (
         <div className="space-y-8 max-w-7xl mx-auto">
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
-                    <h1 className="text-4xl font-bold text-slate-900 tracking-tight">My Trackr</h1>
-                    <p className="text-slate-500 mt-2 text-lg">Monitor your application progress and success rate.</p>
-                </div>
-                <div className="flex gap-3">
-                    <button
-                        onClick={handleAddNew}
-                        className="btn-primary flex items-center justify-center shadow-lg shadow-blue-500/20 px-6 py-3"
-                    >
-                        <Plus className="w-5 h-5 mr-2" />
-                        Add New
-                    </button>
-                    <button
-                        onClick={handleExportToExcel}
-                        className="bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-all duration-200 flex items-center justify-center px-6 py-3 shadow-sm"
-                    >
-                        <Download className="w-5 h-5 mr-2" />
-                        Export
-                    </button>
-                </div>
-            </div>
+
 
             {/* Modern Stats Dashboard - Compact Version */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

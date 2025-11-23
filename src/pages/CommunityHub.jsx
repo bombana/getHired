@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Search, Filter, MessageSquare, ThumbsUp, Star, Briefcase, Building2, Clock } from 'lucide-react';
-import Button from '../components/Button';
+import { useState, useMemo } from 'react';
+import { Search, MessageSquare, ThumbsUp, Building2 } from 'lucide-react';
 import PostInterviewModal from '../components/PostInterviewModal';
 import { mockCommunityPosts } from '../data/mockData';
+import usePageHeader from '../hooks/usePageHeader';
 
 const CommunityHub = () => {
     const [posts, setPosts] = useState(mockCommunityPosts);
@@ -11,6 +11,19 @@ const CommunityHub = () => {
     const [selectedFilter, setSelectedFilter] = useState('All');
 
     const filters = ['All', 'Investment Banking', 'Consulting', 'Tech', 'Corporate Finance'];
+
+    // Header Actions
+    const headerActions = useMemo(() => (
+        <button
+            onClick={() => setIsModalOpen(true)}
+            className="btn-primary flex items-center justify-center shadow-lg shadow-blue-500/20 px-6 py-3 rounded-xl"
+        >
+            <MessageSquare className="w-5 h-5 mr-2" />
+            Share Experience
+        </button>
+    ), []);
+
+    usePageHeader('Community Hub', headerActions);
 
     const handleSearch = (e) => {
         const term = e.target.value.toLowerCase();
@@ -46,39 +59,27 @@ const CommunityHub = () => {
     };
 
     return (
-        <div className="p-8 max-w-7xl mx-auto">
-            {/* Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-                <div>
-                    <h1 className="text-3xl font-bold text-slate-900 mb-2">Community Hub</h1>
-                    <p className="text-slate-500">Share interview experiences, get tips, and help others get hired.</p>
-                </div>
-                <Button onClick={() => setIsModalOpen(true)}>
-                    <MessageSquare className="w-4 h-4 mr-2" />
-                    Share Experience
-                </Button>
-            </div>
-
+        <div className="space-y-8 max-w-7xl mx-auto">
             {/* Search and Filter */}
-            <div className="flex flex-col md:flex-row gap-4 mb-8">
+            <div className="bg-white border border-slate-200 p-4 rounded-2xl flex flex-col md:flex-row gap-4 shadow-sm mb-8">
                 <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 h-5 w-5" />
                     <input
                         type="text"
                         placeholder="Search companies, roles, or keywords..."
-                        className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-12 pr-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700 transition-all placeholder:text-slate-400"
                         value={searchTerm}
                         onChange={handleSearch}
                     />
                 </div>
-                <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0">
+                <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 items-center">
                     {filters.map((filter) => (
                         <button
                             key={filter}
                             onClick={() => handleFilterChange(filter)}
-                            className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${selectedFilter === filter
-                                ? 'bg-blue-700 text-white'
-                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                            className={`px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 ${selectedFilter === filter
+                                ? 'bg-blue-700 text-white shadow-md shadow-blue-700/20'
+                                : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 hover:text-slate-900'
                                 }`}
                         >
                             {filter}

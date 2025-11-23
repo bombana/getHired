@@ -2,10 +2,13 @@ import { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { Save, Bell, Globe } from 'lucide-react';
+import usePageHeader from '../hooks/usePageHeader';
 
 const Preferences = () => {
     const { theme, setTheme } = useTheme();
     const { addToast } = useToast();
+
+    usePageHeader('Preferences');
 
     // We keep this for now in case we need to save other preferences later
     const handleSave = () => {
@@ -14,7 +17,7 @@ const Preferences = () => {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-bold text-slate-900 mb-8">Preferences</h1>
+
 
             <div className="space-y-6">
                 {/* Notifications (Placeholder) */}

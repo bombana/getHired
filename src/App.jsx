@@ -12,6 +12,9 @@ import './index.css';
 import { AppProvider } from './context/AppContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { HeaderProvider } from './context/HeaderContext';
+
+// ... imports
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -34,29 +37,31 @@ function App() {
     <ThemeProvider>
       <AuthProvider>
         <AppProvider>
-          <Router>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/login" element={<LoginPage />} />
+          <HeaderProvider>
+            <Router>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/login" element={<LoginPage />} />
 
-              <Route path="/app" element={
-                <ProtectedRoute>
-                  <AppLayout />
-                </ProtectedRoute>
-              }>
-                <Route index element={<Navigate to="/app/jobs" replace />} />
-                <Route path="jobs" element={<JobBoard />} />
-                <Route path="tracker" element={<ApplicationTracker />} />
-                <Route path="learning" element={<LearningHub />} />
-                <Route path="community" element={<CommunityHub />} />
-                <Route path="account" element={<AccountSettings />} />
-                <Route path="preferences" element={<Preferences />} />
-              </Route>
+                <Route path="/app" element={
+                  <ProtectedRoute>
+                    <AppLayout />
+                  </ProtectedRoute>
+                }>
+                  <Route index element={<Navigate to="/app/jobs" replace />} />
+                  <Route path="jobs" element={<JobBoard />} />
+                  <Route path="tracker" element={<ApplicationTracker />} />
+                  <Route path="learning" element={<LearningHub />} />
+                  <Route path="community" element={<CommunityHub />} />
+                  <Route path="account" element={<AccountSettings />} />
+                  <Route path="preferences" element={<Preferences />} />
+                </Route>
 
-              {/* Redirect legacy routes or unknown routes to home */}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Router>
+                {/* Redirect legacy routes or unknown routes to home */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Router>
+          </HeaderProvider>
         </AppProvider>
       </AuthProvider>
     </ThemeProvider>
